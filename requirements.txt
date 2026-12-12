@@ -1,0 +1,11 @@
+numpy
+sounddevice
+soundfile
+scipy
+aiohttp
+edge-tts
+sherpa-onnx
+
+# optional: only for preparing reference audio from video (demucs + torch)
+# demucs
+# torch

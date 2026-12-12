@@ -1,0 +1,7 @@
+{
+  "api_key": "",
+  "model": "speech-2.8-hd",
+  "voice_id": "",
+  "timeout_s": 3.0,
+  "turbo_model": "speech-2.6-turbo"
+}

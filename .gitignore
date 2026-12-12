@@ -1,0 +1,23 @@
+# secrets / local config (real key stays on this machine)
+minimax.json
+
+# local data: purchased voice material, recordings, generated audio, logs
+ref/
+samples/
+models/
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# os
+Thumbs.db
+desktop.ini
+
+# build artifacts
+build/
+dist/
+*.exe
+*.log
