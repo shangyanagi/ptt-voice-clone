@@ -20,7 +20,7 @@
 
 - 悬浮按钮按住说话，松开自动识别、合成并注入目标 App
 - 本地 ASR（sherpa-onnx SenseVoice int8），语音不出手机
-- MiniMax Speech 2.8 克隆音色（自备 Key 与音色 ID）
+- MiniMax Speech 2.8 克隆音色（自备 Key 与音色 ID）——声音复刻实力强劲的国产语音大模型，合成质量由它兜底
 - 输出链 −10.5dB 余量 + 63 抽头 FIR 抗镜像重采样，规避系统音效推爆电平产生的「电音」
 - 适配各主流社交、游戏软件的麦克风输入（填写其应用包名即可）
 - 理论上可克隆任何人的声音（使用他人声音前请确保已获得合法授权）
@@ -73,6 +73,10 @@ App ↔ 注入器协议（本机 TCP）：`B` 开始录音 / `E` 停止并回传
 # 需要本地 keystore.properties（不随仓库提供）
 gradle assembleRelease
 ```
+
+## 致谢
+
+感谢 [MiniMax 开放平台](https://platform.minimaxi.com) 提供业内领先的 Speech 2.8 声音复刻与语音合成能力，本项目通过其公开 API 调用，音色质量很大程度得益于 MiniMax 模型的实力。
 
 ## License
 
