@@ -22,6 +22,10 @@
 - **文字直出**：`--say` 不占麦克风，生成文件或直接灌进虚拟麦
 - **播完提示音**：发 QQ 语音消息时「叮」一声再松手
 
+## Android 版：幻声
+
+同一个变声思路的安卓实现：悬浮按钮按住说话 → 本地 SenseVoice → MiniMax 克隆音色 → AudioPolicy 注入目标 App 麦克风（需要 Root）。工程在 [`android/`](android/)，安装、构建与免责声明见 [android/README.md](android/README.md)。
+
 ## 环境
 
 - Windows 10/11，Python 3.12
