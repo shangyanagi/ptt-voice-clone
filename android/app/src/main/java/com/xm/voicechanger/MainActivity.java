@@ -154,7 +154,7 @@ public class MainActivity extends Activity {
         cfg.addView(cfgTitle);
         etKey = field(cfg, "语音合成 API Key", "", true);
         etVoice = field(cfg, "音色 ID（voice_id）", "xm_voice_01", false);
-        etTarget = field(cfg, "目标应用包名", "com.tencent.mobileqq", false);
+        etTarget = field(cfg, "目标应用包名", "", false);
         etPort = field(cfg, "注入端口", "39321", false);
         addToRoot(root, cfg);
 
@@ -425,7 +425,7 @@ public class MainActivity extends Activity {
         SharedPreferences sp = getSharedPreferences("xm", MODE_PRIVATE);
         etKey.setText(sp.getString("key", ""));
         etVoice.setText(sp.getString("voice", "xm_voice_01"));
-        etTarget.setText(sp.getString("target", "com.tencent.mobileqq"));
+        etTarget.setText(sp.getString("target", ""));
         etPort.setText(String.valueOf(sp.getInt("port", 39321)));
         updateStatus();
     }
@@ -450,6 +450,11 @@ public class MainActivity extends Activity {
 
     private void startSvc() {
         savePrefs();
+        if (etTarget.getText().toString().trim().isEmpty()) {
+            showHint("请先填写目标应用包名");
+            Toast.makeText(this, "请先填写目标应用包名", Toast.LENGTH_SHORT).show();
+            return;
+        }
         if (!Settings.canDrawOverlays(this)) {
             showHint("缺少悬浮窗权限，请先授予");
             startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,

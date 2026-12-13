@@ -14,9 +14,6 @@
         <intent>
             <action android:name="android.speech.RecognitionService" />
         </intent>
-        <package android:name="com.android.soundrecorder" />
-        <package android:name="com.tencent.mobileqq" />
-        <package android:name="com.tencent.mm" />
     </queries>
 
     <application

@@ -54,7 +54,7 @@ public class VoiceService extends Service {
     private final Handler main = new Handler(Looper.getMainLooper());
     private String apiKey = "";
     private String voiceId = "";
-    private String targetPkg = "com.tencent.mobileqq";
+    private String targetPkg = "";
     private int port = 39321;
 
     private Asr asr;
@@ -88,7 +88,7 @@ public class VoiceService extends Service {
         SharedPreferences sp = getSharedPreferences("xm", MODE_PRIVATE);
         apiKey = sp.getString("key", "");
         voiceId = sp.getString("voice", "xm_voice_01");
-        targetPkg = sp.getString("target", "com.tencent.mobileqq");
+        targetPkg = sp.getString("target", "");
         port = sp.getInt("port", 39321);
     }
 
@@ -331,6 +331,10 @@ public class VoiceService extends Service {
 
     private void startInjection() {
         if (socket != null && socket.isConnected()) return;
+        if (targetPkg == null || targetPkg.trim().isEmpty()) {
+            notifyStatus("请先在 App 中配置目标应用包名");
+            return;
+        }
         int uid;
         try {
             ApplicationInfo ai = getPackageManager().getApplicationInfo(targetPkg, 0);
