@@ -1,11 +1,11 @@
 # voice_demo — PTT 对讲式语音克隆变声器
 
-按住 F8 说话，松开后对方听到的是你克隆的另一个声音。整条链路本地收音、云端合成、虚拟声卡送进 QQ/游戏/会议软件。
+按住 F8 说话，松开后对方听到的是你克隆的另一个声音。整条链路本地收音、云端合成、虚拟声卡送进各类语音软件/游戏/会议软件。
 
 定位：按住说话的“对讲式”变声，单句延迟约 1–2 秒，适合聊天和语音消息；不适合唱歌、直播或低延迟实时会议。
 
 ```
-麦克风(Wo Mic/任意) → 本地 ASR(SenseVoice) → MiniMax Speech 2.8(克隆音色) → VB-CABLE 虚拟麦克风 → QQ
+麦克风(Wo Mic/任意) → 本地 ASR(SenseVoice) → MiniMax Speech 2.8(克隆音色) → VB-CABLE 虚拟麦克风 → 目标语音软件
      按下期间: VAD 检测停顿 → 已完成短语立即合成并开始播放（边说边出）
 ```
 
@@ -20,7 +20,7 @@
 - **慢包治理**：合成超时自动切 turbo 模型重试；MiniMax 故障时 Edge TTS 兜底
 - **设备按名字绑定**：不再受设备索引漂移影响
 - **文字直出**：`--say` 不占麦克风，生成文件或直接灌进虚拟麦
-- **播完提示音**：发 QQ 语音消息时「叮」一声再松手
+- **播完提示音**：发语音消息时「叮」一声再松手
 
 ## Android 版：幻声
 
@@ -67,7 +67,7 @@ python demo.py --provider minimax --input-name "WO Mic" --output-name "CABLE Inp
 
 - 按住 F8 说话；句子间停顿 ≥0.45s 时上一句就开始合成播放
 - 松开 F8 处理尾句；播放结束「叮」一声
-- 把 QQ/微信/游戏的**麦克风设为 `CABLE Output (VB-Audio Virtual Cable)`**，对方听到的是克隆声
+- 把目标软件的**麦克风设为 `CABLE Output (VB-Audio Virtual Cable)`**，对方听到的是克隆声
 - 本机听不到是正常的：声音全部进了虚拟线
 
 文字直出（不占麦）：
@@ -104,7 +104,7 @@ python smoke_test.py --net --asr       # 环境冒烟测试
 - **`[2038] voice clone user forbidden`**：账号未实名或未开通声音复刻
 - **`[1008]`**：余额不足
 - **录音 rms=0.0000**：麦克风设备不对 / Wo Mic 未连接 / Windows 麦克风隐私被关闭
-- **对方听不到**：输出设备必须是 `CABLE Input`，QQ 麦克风必须是 `CABLE Output`
+- **对方听不到**：输出设备必须是 `CABLE Input`，目标软件麦克风必须是 `CABLE Output`
 - **索引变了**：永远用 `--input-name/--output-name`，不要写死索引
 - **声音像加了特效**：检查参考素材本身的情感和音质；换一段更平的参考重新 `--clone`
 - **延迟高**：加 `--stream`（流式，首响快但引擎会多插停顿）；或把 model 换成 turbo
