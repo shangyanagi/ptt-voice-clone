@@ -152,7 +152,7 @@ public class MainActivity extends Activity {
         LinearLayout cfg = card();
         TextView cfgTitle = sectionTitle("配置");
         cfg.addView(cfgTitle);
-        etKey = field(cfg, "MiniMax API Key", "", true);
+        etKey = field(cfg, "语音合成 API Key", "", true);
         etVoice = field(cfg, "音色 ID（voice_id）", "xm_voice_01", false);
         etTarget = field(cfg, "目标应用包名", "com.tencent.mobileqq", false);
         etPort = field(cfg, "注入端口", "39321", false);
@@ -211,7 +211,7 @@ public class MainActivity extends Activity {
         root.addView(hintView, hlp);
 
         TextView footer = new TextView(this);
-        footer.setText("v1.0.0 · 需要 Root（KernelSU / Magisk）\n由 MiniMax Speech 提供语音合成");
+        footer.setText("v1.0.0 · 需要 Root（KernelSU / Magisk）\nAI 语音合成 · 云端音色克隆");
         footer.setTextColor(FAINT);
         footer.setTextSize(11);
         footer.setGravity(Gravity.CENTER);
