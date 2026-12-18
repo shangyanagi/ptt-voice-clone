@@ -21,3 +21,6 @@ build/
 dist/
 *.exe
 *.log
+
+# Android source is closed; only APK in releases
+android/

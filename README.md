@@ -24,7 +24,9 @@
 
 ## Android 版：幻声
 
-同一个变声思路的安卓实现：悬浮按钮按住说话 → 本地 SenseVoice → MiniMax 克隆音色 → AudioPolicy 注入目标 App 麦克风（需要 Root）。工程在 [`android/`](android/)，安装、构建与免责声明见 [android/README.md](android/README.md)。
+同一个变声思路的安卓实现：悬浮按钮按住说话 → 本地 SenseVoice → MiniMax 克隆音色 → AudioPolicy 注入目标 App 麦克风（需要 Root）。
+
+安卓版已闭源（不再公开源码），只提供 APK 下载：见本仓库 Releases 的 `huansheng-*.apk`，使用说明见 [ANDROID.md](ANDROID.md)。
 
 ## 环境
 
